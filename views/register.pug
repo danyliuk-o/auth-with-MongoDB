@@ -1,0 +1,42 @@
+extends layout
+
+block content
+  .container.mt-5
+    .row.justify-content-center
+      .col-md-6.col-lg-5
+        .card.shadow
+          .card-body.p-5
+            h1.card-title.text-center.mb-4.text-primary Registration Form
+            
+            if error
+              .alert.alert-danger #{error}
+            
+            if message
+              .alert.alert-success #{message}
+            
+            form(action="/auth/register" method="POST")
+              .mb-3
+                label.form-label(for="username") Username
+                input.form-control(type="text" id="username" name="username" required minlength="3" maxlength="50")
+              
+              .mb-3
+                label.form-label(for="password") Password
+                .input-group
+                  input.form-control(type="password" id="password" name="password" required minlength="6")
+                  button.btn.btn-outline-secondary(type="button" id="togglePassword" aria-label="Show password")
+                    i.bi.bi-eye
+              
+              .mb-3
+                label.form-label(for="confirmPassword") Confirm Password
+                .input-group
+                  input.form-control(type="password" id="confirmPassword" name="confirmPassword" required minlength="6")
+                  button.btn.btn-outline-secondary(type="button" id="toggleConfirmPassword" aria-label="Show password")
+                    i.bi.bi-eye
+              
+              button.btn.btn-primary.w-100.mt-3(type="submit") Register
+            
+            .text-center.mt-4
+              a.text-decoration-none(href="/auth/login") Already have an account? Login
+              |  | 
+              a.text-decoration-none(href="/") Back to Home
+

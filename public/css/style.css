@@ -1,0 +1,55 @@
+.bg-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px 0;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+}
+
+.card.shadow {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.text-primary {
+  color: #667eea !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+}
+
+.list-group-item-action:hover {
+  background-color: #f8f9fa;
+  transform: translateX(5px);
+  transition: all 0.2s;
+}
+
+.card.border-primary,
+.card.border-success,
+.card.border-info {
+  transition: transform 0.2s;
+}
+
+.card.border-primary:hover,
+.card.border-success:hover,
+.card.border-info:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+

@@ -1,0 +1,44 @@
+extends layout
+
+block content
+  .container.mt-5
+    .row.justify-content-center
+      .col-md-8.col-lg-7
+        .card.shadow.text-center
+          .card-body.p-5
+            h1.display-4.text-primary.mb-4 Express.js with MongoDB
+            p.lead.text-muted.mb-4 Sprint 14 - Session Management
+            
+            if isAuthenticated
+              .alert.alert-success.mb-4
+                h5.alert-heading Welcome back!
+                p.mb-0 You are logged in as: 
+                  strong #{user.username}
+              
+            .row.mt-4
+              .col-md-6.mb-3
+                .card.border-primary.h-100
+                  .card-body
+                    h3.card-title.text-primary 🔐 Authentication
+                    p.card-text Manage your account and sessions
+                    if isAuthenticated
+                      a.btn.btn-outline-primary(href="/admin") Go to Admin Panel
+                    else
+                      a.btn.btn-primary(href="/auth/login") Login
+                      |  
+                      a.btn.btn-outline-primary(href="/auth/register") Register
+              
+              .col-md-6
+                .card.border-info.h-100
+                  .card-body
+                    h3.card-title.text-info 💾 Session Info
+                    p.card-text Current session information
+                    ul.list-unstyled.text-start
+                      li
+                        strong Session ID:
+                        br
+                        code.small #{sessionID}
+                      li.mt-2
+                        strong Views:
+                        |  #{views || 0}
+

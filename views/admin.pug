@@ -1,0 +1,46 @@
+extends layout
+
+block content
+  .container.mt-4.mb-4
+    .row
+      .col-12
+        .card.shadow
+          .card-body.p-4
+            h1.card-title.text-primary.mb-4 Admin Panel
+            
+            if user
+              .alert.alert-info.mb-4
+                h5.alert-heading Welcome, #{user.username}!
+                p.mb-0 Logged in at: #{user.loggedInAt}
+            
+            h2.mb-4 Admin Dashboard
+            
+            h3.mb-3 Statistics
+            .row.mb-4
+              .col-md-4.mb-3
+                .card.border-primary
+                  .card-body.text-center
+                    h2.text-primary.mb-2 #{adminData.totalUsers}
+                    p.text-muted.mb-0 Total Users
+              .col-md-4.mb-3
+                .card.border-success
+                  .card-body.text-center
+                    h2.text-success.mb-2 #{adminData.activeUsers}
+                    p.text-muted.mb-0 Active Users
+              .col-md-4.mb-3
+                .card.border-info
+                  .card-body.text-center
+                    h2.text-info.mb-2 #{adminData.totalSessions}
+                    p.text-muted.mb-0 Total Sessions
+            
+            h3.mb-3 Quick Links
+            .list-group.mb-4
+              a.list-group-item.list-group-item-action(href="/admin/stats") View Statistics
+              a.list-group-item.list-group-item-action(href="/admin/users") Manage Users
+              a.list-group-item.list-group-item-action(href="/auth/profile") My Profile
+            
+            form(action="/auth/logout" method="POST")
+              button.btn.btn-danger.w-100.mb-3(type="submit") Logout
+            
+            .text-center
+              a.text-decoration-none(href="/") Back to Home
